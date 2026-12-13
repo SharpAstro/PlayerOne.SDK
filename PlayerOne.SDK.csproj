@@ -8,7 +8,10 @@
 	<PackageLicenseFile>license.txt</PackageLicenseFile>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<DebugType>embedded</DebugType>
-	<PackageId>PlayerOne.SDK</PackageId>
+	<!-- The package id carries the org prefix (SharpAstro/.github#20). Up to 3.15 it was
+	     published as PlayerOne.SDK, deprecated on nuget.org in favour of this id. The version is not bumped for the move:
+	     it tracks the vendor SDK (Directory.Build.props), and the new id is the break. The assembly, the csproj and the namespace keep their names. -->
+	<PackageId>SharpAstro.PlayerOne.SDK</PackageId>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
 	<PackageTags>Astronomy,PlayerOne,POA,Camera,FilterWheel</PackageTags>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -138,7 +141,7 @@
 	<ProjectReference Include="..\TianWen.DAL\TianWen.DAL.csproj" />
   </ItemGroup>
   <ItemGroup Condition="!Exists('$(MSBuildThisFileDirectory)..\TianWen.DAL\TianWen.DAL.csproj')">
-	<PackageReference Include="TianWen.DAL" Version="4.2.*" />
+	<PackageReference Include="SharpAstro.TianWen.DAL" Version="5.0.*" />
   </ItemGroup>
 
 </Project>
