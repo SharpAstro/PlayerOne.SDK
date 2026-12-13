@@ -1,7 +1,7 @@
-# PlayerOne.SDK
+# SharpAstro.PlayerOne.SDK
 
 Player One cameras and filter wheels from .NET, wrapping the vendor SDK and implementing
-SharpAstro's `TianWen.DAL` device abstraction so a Player One body is driven by the same code that
+SharpAstro's [`SharpAstro.TianWen.DAL`](https://www.nuget.org/packages/SharpAstro.TianWen.DAL) device abstraction so a Player One body is driven by the same code that
 drives a ZWO or a QHYCCD one.
 
 Vendor SDKs wrapped:
@@ -14,6 +14,13 @@ Vendor SDKs wrapped:
 The package version tracks the **camera** SDK, so 3.10.x wraps Player One Camera SDK 3.10.1. The
 filter wheel runs on its own version line and is stated here rather than in the package number,
 because one package cannot carry two.
+
+```bash
+dotnet add package SharpAstro.PlayerOne.SDK
+```
+
+Up to 3.15.261 the package was `PlayerOne.SDK`, now deprecated in favour of this id; the assembly and the `PlayerOne.SDK`
+namespace kept their names.
 
 ## Native coverage
 
